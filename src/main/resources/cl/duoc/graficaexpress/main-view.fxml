@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.graficaexpress.controller.MainController"
+            prefWidth="1120" prefHeight="680">
+
+    <top>
+        <VBox spacing="4" style="-fx-background-color: #1e293b; -fx-padding: 15 20;">
+            <Label text="Gráfica Express — Sistema de Gestión de Pedidos"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Control de producción gráfica, preprensa y estados de entrega"
+                   style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px;"/>
+        </VBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" prefWidth="360" style="-fx-background-color: #f8fafc;">
+            <VBox spacing="12" style="-fx-padding: 15;">
+
+                <TitledPane text="Registrar Nuevo Cliente" expanded="false">
+                    <VBox spacing="8">
+                        <TextField fx:id="txtRutCliente" promptText="RUT (ej: 19.234.567-8)"/>
+                        <TextField fx:id="txtNombreCliente" promptText="Nombre completo"/>
+                        <TextField fx:id="txtTelefonoCliente" promptText="Teléfono (ej: 912345678)"/>
+                        <Button text="Guardar Cliente" onAction="#onRegistrarCliente"
+                                maxWidth="Infinity" style="-fx-background-color: #0284c7; -fx-text-fill: white;"/>
+                    </VBox>
+                </TitledPane>
+
+                <Label text="Nuevo Pedido Gráfico" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+                <TextField fx:id="txtCodigo" promptText="Código (ej: PED-1002)"/>
+                <ComboBox fx:id="cmbCliente" promptText="Seleccionar Cliente" maxWidth="Infinity"/>
+                <TextField fx:id="txtDescripcion" promptText="Descripción del trabajo"/>
+                <TextField fx:id="txtCantidad" promptText="Cantidad (unidades)"/>
+
+                <Label text="Tipo de Producto:" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cmbTipoPedido" onAction="#onCambiarTipoPedido" maxWidth="Infinity"/>
+
+                <VBox fx:id="boxPendon" spacing="6" visible="false" managed="false"
+                      style="-fx-background-color: #e2e8f0; -fx-padding: 10; -fx-background-radius: 6;">
+                    <Label text="Especificaciones de Pendón" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtMaterialPendon" promptText="Material (ej: Lona PVC, Tela)"/>
+                    <TextField fx:id="txtAltoCm" promptText="Alto en cm (ej: 200)"/>
+                </VBox>
+
+                <VBox fx:id="boxTarjeta" spacing="6" visible="false" managed="false"
+                      style="-fx-background-color: #e2e8f0; -fx-padding: 10; -fx-background-radius: 6;">
+                    <Label text="Especificaciones de Tarjeta" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtTipoPapel" promptText="Tipo de papel (ej: Couché 300g)"/>
+                    <TextField fx:id="txtLaminado" promptText="Laminado (ej: Mate, Brillante)"/>
+                </VBox>
+
+                <VBox fx:id="boxAdhesivo" spacing="6" visible="false" managed="false"
+                      style="-fx-background-color: #e2e8f0; -fx-padding: 10; -fx-background-radius: 6;">
+                    <Label text="Especificaciones de Adhesivo" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtFormaCorte" promptText="Forma de corte (ej: Circular, Troquelado)"/>
+                    <CheckBox fx:id="chkResistenteAgua" text="Resistente al agua (Vinilo)"/>
+                </VBox>
+
+                <Button text="Registrar Pedido" onAction="#onRegistrarPedido"
+                        maxWidth="Infinity" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Filtrar por estado:"/>
+                <ComboBox fx:id="cmbFiltroEstado" onAction="#onFiltrarEstado" prefWidth="180"/>
+                <Button text="Ver Todos" onAction="#onLimpiarFiltro"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblTotalIngresos" text="Total estimado: $0"
+                       style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #0f172a;"/>
+            </HBox>
+
+            <TableView fx:id="tblPedidos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="150"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="190"/>
+                    <TableColumn fx:id="colCantidad" text="Cant." prefWidth="60"/>
+                    <TableColumn fx:id="colCosto" text="Costo Total" prefWidth="100"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Cambiar estado seleccionado:"/>
+                <ComboBox fx:id="cmbNuevoEstado" prefWidth="170"/>
+                <Button text="Actualizar Estado" onAction="#onActualizarEstado"
+                        style="-fx-background-color: #2563eb; -fx-text-fill: white;"/>
+                <Button text="Ver Preprensa" onAction="#onVerPreprensa"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Eliminar Pedido" onAction="#onEliminarPedido"
+                        style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
