@@ -1,0 +1,31 @@
+========================================================================
+GRÁFICA EXPRESS - SISTEMA DE GESTIÓN DE PEDIDOS (DSY1102)
+========================================================================
+
+1. REQUISITOS PREVIOS
+   - Java JDK 21 o superior.
+   - Maven 3.8+ (integrado en IntelliJ IDEA).
+   - Servidor MySQL 8.0 / MariaDB (XAMPP) activo en el puerto 3306.
+
+2. CONFIGURACIÓN DE BASE DE DATOS
+   - Iniciar el módulo MySQL en XAMPP.
+   - Abrir phpMyAdmin (http://localhost/phpmyadmin) o MySQL Workbench.
+   - Importar y ejecutar el script: scripts/grafica_express.sql
+   - Credenciales por defecto en ConexionBD.java:
+       URL: jdbc:mysql://localhost:3306/grafica_express
+       Usuario: root
+       Contraseña: (vacía)
+
+3. EJECUCIÓN DEL PROYECTO
+   - Abrir el proyecto en IntelliJ IDEA como proyecto Maven.
+   - Ejecutar la clase principal: cl.duoc.graficaexpress.Launcher (o App.java).
+
+4. ARQUITECTURA IMPLEMENTADA
+   - model: Jerarquía OOP (PedidoGrafico, PendonPublicitario, TarjetaPresentacion,
+            AdhesivoTroquelado), interfaz Preprensa, enum EstadoPedido y Cliente.
+   - conexion: Clase ConexionBD para gestión centralizada de JDBC.
+   - dao: Interfaces DAO y sus implementaciones JDBC con PreparedStatement
+          y manejo de PersistenciaException.
+   - repository: Sincronización entre colección en memoria y base de datos.
+   - controller & resources: Interfaz JavaFX (main-view.fxml y MainController).
+========================================================================

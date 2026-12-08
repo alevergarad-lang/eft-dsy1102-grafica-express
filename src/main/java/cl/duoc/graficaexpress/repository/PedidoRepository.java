@@ -1,7 +1,9 @@
 package cl.duoc.graficaexpress.repository;
 
 import cl.duoc.graficaexpress.dao.ClienteDAO;
+import cl.duoc.graficaexpress.dao.ClienteDAOImpl;
 import cl.duoc.graficaexpress.dao.PedidoGraficoDAO;
+import cl.duoc.graficaexpress.dao.PedidoGraficoDAOImpl;
 import cl.duoc.graficaexpress.dao.PersistenciaException;
 import cl.duoc.graficaexpress.model.Cliente;
 import cl.duoc.graficaexpress.model.EstadoPedido;
@@ -17,8 +19,8 @@ public class PedidoRepository {
     private final List<PedidoGrafico> pedidosEnMemoria;
 
     public PedidoRepository() {
-        this.pedidoDAO = new PedidoGraficoDAO();
-        this.clienteDAO = new ClienteDAO();
+        this.pedidoDAO = new PedidoGraficoDAOImpl();
+        this.clienteDAO = new ClienteDAOImpl();
         this.pedidosEnMemoria = new ArrayList<>();
     }
 
@@ -56,7 +58,6 @@ public class PedidoRepository {
             throw new PersistenciaException("Debe seleccionar un cliente válido para el pedido.");
         }
 
-        // Verificar duplicados en la colección en memoria
         for (PedidoGrafico p : pedidosEnMemoria) {
             if (p.getCodigo().equalsIgnoreCase(nuevoPedido.getCodigo().trim())) {
                 throw new PersistenciaException("Ya existe un pedido con el código " + nuevoPedido.getCodigo());
