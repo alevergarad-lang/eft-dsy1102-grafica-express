@@ -14,3 +14,10 @@ Aplicación de escritorio desarrollada en **Java 21 + JavaFX** bajo arquitectura
 1. Iniciar **MySQL** (XAMPP o servidor local) en el puerto `3306`.
 2. Importar el archivo `scripts/grafica_express.sql` en phpMyAdmin o MySQL Workbench.
 3. Ejecutar la clase principal `cl.duoc.graficaexpress.App` desde IntelliJ IDEA o mediante Maven (`mvn javafx:run`).
+
+Modelo Entidad-Relación (MER)
+El diagrama normalizado (3FN) de la base de datos grafica_express se encuentra respaldado en scripts/MER_GraficaExpress.png.
+
+Equipo de Desarrollo (DSY1102)
+Integrante 1: Alejandro Vergara (@alevergarad-lang)
+Integrante 2: Vicente Vargas (@vicentvargasc)
